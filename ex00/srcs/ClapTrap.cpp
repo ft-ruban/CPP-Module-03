@@ -22,8 +22,12 @@ ClapTrap::ClapTrap(ClapTrap const & src){
 // cpy assignement operator
 ClapTrap &ClapTrap::operator=(const ClapTrap &other){
     std::cout<<"ClapTrap's Copy assignement operator called" << std::endl;
-    if(this != &other)
-        //setup la variable pour qu'elle soit comme other
+    if(this != &other){
+        this->_hit_points = other._hit_points;
+        this->_energy_points = other._energy_points;
+        this->_attack_damage = other._attack_damage;
+        this->_name = other._name;
+    }
     return *this;
 }
 
@@ -78,8 +82,8 @@ void ClapTrap::beRepaired(unsigned int amount){
     }
     else{
         _energy_points--;
-        _hit_points += amount; //protect overflow?
-        std::cout<<"ClapTrap "<<ClapTrap::_name<<" repair itself, healing itself by "<<amount<<" of hitpoints result to a total of "<<ClapTrap::_hit_points<<std::endl;
+        _hit_points += amount;
+        std::cout<<"ClapTrap "<<ClapTrap::_name<<" repair itself, healing by "<<amount<<" of hitpoints "<<ClapTrap::_name<< "'s hit points is now "<<ClapTrap::_hit_points<<std::endl;
     }
         
 }
