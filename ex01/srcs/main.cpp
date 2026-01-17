@@ -3,7 +3,7 @@
 #include "../includes//ScavTrap.hpp"
 
 int main(){
-    ScavTrap a ("caca");
-    a.attack("prout");
+    ScavTrap a ("SCAVI");
+    a.attack("a");
     return(0);
 }
