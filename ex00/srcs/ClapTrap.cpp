@@ -6,7 +6,7 @@
 /*   By: ldevoude <ldevoude@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 14:24:09 by ldevoude          #+#    #+#             */
-/*   Updated: 2026/01/24 15:11:10 by ldevoude         ###   ########.fr       */
+/*   Updated: 2026/01/24 15:17:42 by ldevoude         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // constructor
 ClapTrap::ClapTrap(std::string given_name)
     : _name(given_name), _hit_points(10), _energy_points(10), _attack_damage(0){
-    std::cout<<"ClapTrap's constructor called."<<std::endl;
+    std::cout<<"ClapTrap "<<_name<<"'s constructor called."<<std::endl;
     return;
 }
 
