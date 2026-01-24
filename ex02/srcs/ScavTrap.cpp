@@ -1,9 +1,20 @@
-#include <iostream>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ScavTrap.cpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ldevoude <ldevoude@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/24 15:29:19 by ldevoude          #+#    #+#             */
+/*   Updated: 2026/01/24 15:38:33 by ldevoude         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/ScavTrap.hpp"
 
 // constructor
+
 ScavTrap::ScavTrap(std::string given_name) : ClapTrap(given_name){
-    _name = given_name;
     _hit_points = 100;
     _energy_points = 50;
     _attack_damage = 20;
@@ -13,6 +24,7 @@ ScavTrap::ScavTrap(std::string given_name) : ClapTrap(given_name){
 }
 
 // copy constructor
+
 ScavTrap::ScavTrap(ScavTrap const & src) : ClapTrap(src){
     std::cout<<"ScavTrap's Copy constructor called"<<std::endl;
     *this = src;
@@ -20,6 +32,7 @@ ScavTrap::ScavTrap(ScavTrap const & src) : ClapTrap(src){
 }
 
 // cpy assignement operator
+
 ScavTrap &ScavTrap::operator=(const ScavTrap &other){
     std::cout<<"ScavTrap's Copy assignement operator called" << std::endl;
     if(this != &other){
@@ -32,10 +45,14 @@ ScavTrap &ScavTrap::operator=(const ScavTrap &other){
 }
 
 // destructor
+
 ScavTrap::~ScavTrap(){
     std::cout<<"ScavTrap's destructor called."<<std::endl;
     return;
 }
+
+// 1) if the ScavTrap have no energy or health it tell the user it cannot attack.
+// 2) else it attack causing the right amount of dmg to the target and removing 1 to its own energy
 
 void ScavTrap::attack(const std::string& target){
     if(ScavTrap::_energy_points == 0 || ScavTrap::_hit_points == 0)

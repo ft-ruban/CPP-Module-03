@@ -7,7 +7,7 @@ CXX             := c++
 MAKE            := make
 RM              := rm -f
 RM_DIR          := rm -rf
-CXXFLAGS        := -Wall -Wextra -Werror -std=c++98 -I includes
+CXXFLAGS        := -Wall -Wextra -Werror -std=c++98 -I includes -MMD -MP
 INC             := -I./includes
 
 PURPLE          := \033[1;35m

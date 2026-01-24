@@ -1,5 +1,15 @@
-#include <iostream>
-#include <iterator>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ScavTrap.cpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ldevoude <ldevoude@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/24 15:25:01 by ldevoude          #+#    #+#             */
+/*   Updated: 2026/01/24 15:31:21 by ldevoude         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/ScavTrap.hpp"
 
 // constructor
@@ -37,6 +47,9 @@ ScavTrap::~ScavTrap(){
     std::cout<<"ScavTrap's destructor called."<<std::endl;
     return;
 }
+
+// 1) if the ScavTrap have no energy or health it tell the user it cannot attack.
+// 2) else it attack causing the right amount of dmg to the target and removing 1 to its own energy
 
 void ScavTrap::attack(const std::string& target){
     if(ScavTrap::_energy_points == 0 || ScavTrap::_hit_points == 0)
